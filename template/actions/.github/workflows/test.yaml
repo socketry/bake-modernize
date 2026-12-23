@@ -31,6 +31,8 @@ jobs:
     
     steps:
     - uses: actions/checkout@v7
+      with:
+        submodules: true
     
     - uses: ruby/setup-ruby@v1
       with:

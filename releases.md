@@ -1,5 +1,9 @@
 # Releases
 
+## Unreleased
+
+  - Check out submodules in the test and test coverage workflows.
+
 ## v0.66.0
 
   - Remove certificate signing tasks and gemspec settings. GitHub releases use Trusted Publishing and attestations without a separate RubyGems signing key.

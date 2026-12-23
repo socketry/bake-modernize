@@ -5,6 +5,7 @@
 
 require "bake/context"
 require "async/ollama"
+require "yaml"
 require "sus/fixtures/temporary_directory_context"
 
 describe "modernize:actions" do
@@ -75,6 +76,21 @@ describe "modernize:actions" do
 		
 		documentation_workflow_path = File.join(root, ".github", "workflows", "documentation.yaml")
 		expect(File.read(documentation_workflow_path)).to be(:include?, "  workflow_dispatch:\n")
+	end
+	
+	it "checks out submodules before running tests" do
+		mock(recipe) do |mock|
+			mock.replace(:system){}
+		end
+		
+		task.call(root: root)
+		
+		["test.yaml", "test-coverage.yaml"].each do |name|
+			workflow = YAML.load_file(File.join(root, ".github", "workflows", name))
+			checkout = workflow["jobs"]["test"]["steps"].first
+			
+			expect(checkout["with"]).to have_keys("submodules" => be == true)
+		end
 	end
 	
 	it "includes the external test workflow when config/external.yaml exists" do
